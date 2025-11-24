@@ -1,1 +1,43 @@
-# bun-i--g-elizaos-cli-alpha-
+{
+  "version": "1.6.5-alpha.10",
+  "packages": [
+    "packages/*"
+  ],
+  "npmClient": "bun",
+  "command": {
+    "publish": {
+      "message": "chore(release): publish alpha",
+      "registry": "https://registry.npmjs.org",
+      "allowBranch": [
+        "main",
+        "develop",
+        "alpha",
+        "release/*"
+      ],
+      "ignoreChanges": [
+        "**/*.md",
+        "**/test/**",
+        "**/__tests__/**"
+      ],
+      "verifyAccess": false
+    },
+    "version": {
+      "allowBranch": [
+        "main",
+        "develop",
+        "alpha",
+        "release/*"
+      ],
+      "message": "chore(release): publish %s",
+      "push": true,
+      "gitTagVersion": true,
+      "tagVersionPrefix": "v",
+      "signGitTag": false,
+      "signGitCommit": false,
+      "forcePublish": "*",
+      "exact": true
+    }
+  },
+  "stream": true,
+  "concurrency": 1
+}
